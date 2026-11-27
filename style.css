@@ -1,8 +1,8 @@
 /* =========================================
-   EXPIRY MANAGER — TARGET DESIGN SYSTEM
-   Visual-only stylesheet.
-   All IDs, classes, data-* attributes and
-   JavaScript hooks are preserved.
+   EXPIRY MANAGER — TARGET VISUAL SYSTEM
+   CSS only. index.html and JavaScript untouched.
+   All IDs, classes, data-* and inline display
+   states used by JavaScript are respected.
 ========================================= */
 
 /* =========================================
@@ -12,7 +12,6 @@
 :root {
   color-scheme: light;
 
-  /* Target — Light palette */
   --bg: #F3F6FB;
   --surface: #FFFFFF;
   --surface-2: #F7F9FC;
@@ -20,40 +19,35 @@
   --muted: #8490A3;
   --border: #E8EDF4;
 
-  --primary: #14243F;
-  --primary-2: #203858;
+  --navy: #14243F;
+  --navy-2: #203858;
   --accent: #16B8A6;
   --blue: #4E83E6;
   --orange: #EEA34B;
   --red: #E36B72;
   --green: #20A77A;
 
-  --primary-soft: #E7F7F4;
+  --accent-soft: #E6F7F4;
+  --blue-soft: #E8F0FD;
   --orange-soft: #FDF2E2;
   --red-soft: #FBE9EA;
   --green-soft: #E3F5EE;
 
-  --on-primary: #FFFFFF;
+  --on-navy: #FFFFFF;
   --hero-from: #14243F;
   --hero-to: #203858;
-
-  /* Semantic aliases (used throughout) */
-  --safe: var(--green);
-  --warning: var(--orange);
-  --danger: var(--red);
 
   --shadow: 0 6px 20px rgba(23,36,58,.05);
   --shadow-lg: 0 12px 28px rgba(23,36,58,.09);
 
-  --radius-sm: 10px;
-  --radius: 16px;
-  --radius-lg: 20px;
+  --r-sm: 10px;
+  --r: 16px;
+  --r-lg: 20px;
 }
 
 body[data-theme="dark"] {
   color-scheme: dark;
 
-  /* Target — Dark palette */
   --bg: #0D1523;
   --surface: #172337;
   --surface-2: #1C2A40;
@@ -61,20 +55,21 @@ body[data-theme="dark"] {
   --muted: #98A8BF;
   --border: #293951;
 
-  --primary: #DCE8FA;
-  --primary-2: #B9CCEB;
+  --navy: #DCE8FA;
+  --navy-2: #B9CCEB;
   --accent: #31C9B4;
   --blue: #6A98EA;
   --orange: #F0B26A;
   --red: #EE8A90;
   --green: #3CC296;
 
-  --primary-soft: #1E3A3A;
+  --accent-soft: #1B3A38;
+  --blue-soft: #1E2F4D;
   --orange-soft: #3A2E1C;
   --red-soft: #3A2430;
   --green-soft: #1A3A30;
 
-  --on-primary: #0D1523;
+  --on-navy: #0D1523;
   --hero-from: #172337;
   --hero-to: #1C2A40;
 
@@ -93,7 +88,6 @@ body[data-theme="dark"] {
 
 html {
   min-height: 100%;
-  background: var(--bg);
   scroll-behavior: smooth;
 }
 
@@ -102,7 +96,7 @@ body {
   margin: 0;
   padding: 0 0 calc(110px + env(safe-area-inset-bottom));
 
-  background: var(--bg) !important;
+  background: var(--bg);
   color: var(--text);
 
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
@@ -146,12 +140,9 @@ button:disabled {
   gap: 14px;
 
   min-height: 72px;
-  padding:
-    calc(env(safe-area-inset-top) + 14px)
-    20px
-    14px;
+  padding: calc(env(safe-area-inset-top) + 14px) 20px 14px;
 
-  color: #FFFFFF;
+  color: var(--on-navy);
   background: linear-gradient(135deg, #14243F 0%, #203858 100%);
 
   border: 0;
@@ -176,12 +167,9 @@ body[data-theme="dark"] .app-header {
 
 .app-header .subtitle {
   margin-top: 4px;
-  color: rgba(255,255,255,.7);
+  color: inherit;
+  opacity: .7;
   font-size: 11px;
-}
-
-body[data-theme="dark"] .app-header .subtitle {
-  color: var(--muted);
 }
 
 .theme-toggle {
@@ -213,7 +201,7 @@ body[data-theme="dark"] .theme-toggle {
   transform: scale(.92);
 }
 
-/* Header icon is decorative and hidden to keep the header clean */
+/* Decorative header icon: hidden to keep the header clean */
 .header-icon {
   display: none;
 }
@@ -250,7 +238,7 @@ body[data-theme="dark"] .theme-toggle {
 }
 
 /* =========================================
-   5. HERO (Target main card)
+   5. HERO (page title card, Target-style)
 ========================================= */
 
 .welcome {
@@ -260,11 +248,11 @@ body[data-theme="dark"] .theme-toggle {
   margin: 0 0 18px;
   padding: 22px 20px;
 
-  color: #FFFFFF;
+  color: var(--on-navy);
   background: linear-gradient(135deg, var(--hero-from) 0%, var(--hero-to) 100%);
 
   border: 0;
-  border-radius: var(--radius-lg);
+  border-radius: var(--r-lg);
   box-shadow: var(--shadow-lg);
 }
 
@@ -302,7 +290,7 @@ body[data-theme="dark"] .theme-toggle {
 
 .welcome h2 {
   margin: 0 0 8px;
-  color: #FFFFFF;
+  color: inherit;
   font-size: 21px;
   font-weight: 850;
   line-height: 1.5;
@@ -310,25 +298,10 @@ body[data-theme="dark"] .theme-toggle {
 
 .welcome p {
   margin: 0;
-  color: rgba(255,255,255,.74);
+  color: inherit;
+  opacity: .74;
   font-size: 12px;
   line-height: 1.8;
-}
-
-body[data-theme="dark"] .welcome {
-  color: var(--text);
-}
-
-body[data-theme="dark"] .welcome h2 {
-  color: var(--text);
-}
-
-body[data-theme="dark"] .welcome p {
-  color: var(--muted);
-}
-
-body[data-theme="dark"] .welcome::before {
-  background: rgba(49,201,180,.12);
 }
 
 .dashboard-title-row,
@@ -340,8 +313,8 @@ body[data-theme="dark"] .welcome::before {
 }
 
 .dashboard-title-row {
-  gap: 9px;
   justify-content: flex-start;
+  gap: 9px;
 }
 
 .dashboard-title-row h2 {
@@ -469,7 +442,7 @@ body[data-theme="dark"] .edit-pharmacy-name-btn {
   background: var(--surface);
 
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--r);
   box-shadow: var(--shadow);
 
   transition: transform .2s ease, box-shadow .2s ease;
@@ -482,11 +455,11 @@ body[data-theme="dark"] .edit-pharmacy-name-btn {
   right: 0;
   width: 4px;
   height: 100%;
-  background: var(--primary-2);
+  background: var(--navy-2);
 }
 
 body[data-theme="dark"] .stat-card::before {
-  background: var(--primary);
+  background: var(--navy);
 }
 
 .stat-card.total::before {
@@ -538,22 +511,13 @@ body[data-theme="dark"] .stat-card::before {
   transform: scale(.98);
 }
 
-/* Storage / detail stat-card blocks inside Backup */
+/* Backup storage panel: a plain card instead of a stat grid */
 #backup .stat-card {
-  display: block;
   padding: 16px;
-}
-
-#backup .stat-card span {
-  display: block;
 }
 
 #backup .stat-card strong {
   margin-bottom: 12px;
-}
-
-#backup .stat-card small {
-  display: block;
 }
 
 /* =========================================
@@ -595,7 +559,7 @@ body[data-theme="dark"] .stat-card::before {
   background: var(--surface);
 
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--r-lg);
   box-shadow: var(--shadow);
 }
 
@@ -620,7 +584,6 @@ body[data-theme="dark"] .stat-card::before {
   margin-bottom: 14px;
 }
 
-.form-card label,
 label {
   display: block;
   margin: 15px 0 7px;
@@ -681,16 +644,20 @@ textarea {
 input[type="file"] {
   width: 100%;
   padding: 10px;
+
   color: var(--muted);
   background: var(--surface-2);
+
   border: 1px dashed var(--border);
   border-radius: 12px;
+
   font-size: 12px;
 }
 
 hr {
   height: 1px;
   margin: 20px 0;
+
   background: var(--border);
   border: 0;
 }
@@ -764,15 +731,15 @@ hr {
 }
 
 .primary-btn {
-  color: var(--on-primary);
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+  color: var(--on-navy);
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
   border: 0;
   box-shadow: 0 8px 18px rgba(20,36,63,.18);
 }
 
 body[data-theme="dark"] .primary-btn {
-  background: linear-gradient(135deg, var(--accent) 0%, #1FA897 100%);
   color: #0D1523;
+  background: linear-gradient(135deg, var(--accent) 0%, #1FA897 100%);
   box-shadow: 0 8px 18px rgba(49,201,180,.2);
 }
 
@@ -813,7 +780,7 @@ body[data-theme="dark"] .primary-btn {
   background: var(--surface);
 
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--r);
   box-shadow: var(--shadow);
 
   transition: transform .2s ease, box-shadow .2s ease;
@@ -860,7 +827,7 @@ body[data-theme="dark"] .primary-btn {
   min-height: 36px;
   padding: 7px 12px;
 
-  color: var(--primary-2);
+  color: var(--text);
   background: var(--surface-2);
 
   border: 1px solid var(--border);
@@ -868,10 +835,6 @@ body[data-theme="dark"] .primary-btn {
 
   font-size: 12px;
   font-weight: 750;
-}
-
-body[data-theme="dark"] .medicine-actions button {
-  color: var(--text);
 }
 
 .medicine-actions .delete-btn {
@@ -896,7 +859,7 @@ body[data-theme="dark"] .medicine-actions button {
   flex: 0 0 auto;
   padding: 5px 10px;
 
-  color: var(--primary-2);
+  color: var(--muted);
   background: var(--surface-2);
 
   border: 0;
@@ -939,7 +902,7 @@ body[data-theme="dark"] .medicine-actions button {
   background: var(--surface);
 
   border: 1px dashed var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--r);
 
   text-align: center;
   font-size: 12px;
@@ -948,11 +911,9 @@ body[data-theme="dark"] .medicine-actions button {
 
 /* =========================================
    14. MONTHLY VIEW
+   #monthFilter stays hidden through its inline style,
+   so JavaScript can still show it if it needs to.
 ========================================= */
-
-#monthFilter {
-  display: none !important;
-}
 
 #monthlyMonths {
   display: flex;
@@ -1032,7 +993,7 @@ body[data-theme="dark"] .medicine-actions button {
 .report-chart-item > div:last-child > div {
   height: 100%;
   border-radius: 20px;
-  background: linear-gradient(90deg, var(--accent), var(--primary-2));
+  background: linear-gradient(90deg, var(--accent), var(--navy-2));
   transition: width .4s ease;
 }
 
@@ -1055,12 +1016,13 @@ body[data-theme="dark"] .medicine-actions button {
 }
 
 /* =========================================
-   16. BACKUP / CSV / INTEGRITY
+   16. BACKUP / STORAGE / CSV / INTEGRITY
 ========================================= */
 
 #storageProgress {
+  display: block;
   width: 100%;
-  height: 10px;
+  height: 10px !important;
   margin: 8px 0 6px;
 
   appearance: none;
@@ -1078,12 +1040,12 @@ body[data-theme="dark"] .medicine-actions button {
 }
 
 #storageProgress::-webkit-progress-value {
-  background: linear-gradient(90deg, var(--accent), var(--primary-2));
+  background: linear-gradient(90deg, var(--accent), var(--navy-2));
   border-radius: 20px;
 }
 
 #storageProgress::-moz-progress-bar {
-  background: linear-gradient(90deg, var(--accent), var(--primary-2));
+  background: linear-gradient(90deg, var(--accent), var(--navy-2));
   border-radius: 20px;
 }
 
@@ -1095,7 +1057,7 @@ body[data-theme="dark"] .medicine-actions button {
   color: var(--text);
   background: var(--surface-2);
 
-  border-radius: 12px;
+  border-radius: var(--r-sm);
 
   font-size: 12px;
   line-height: 1.8;
@@ -1122,7 +1084,7 @@ body[data-theme="dark"] .medicine-actions button {
 
 #csvPreview th {
   color: var(--text);
-  background: var(--primary-soft);
+  background: var(--accent-soft);
 }
 
 #confirmCsvImportBtn:disabled {
@@ -1194,12 +1156,7 @@ body[data-theme="dark"] .medicine-actions button {
 
 .nav-item.active {
   color: var(--accent);
-  background: var(--primary-soft);
-}
-
-body[data-theme="dark"] .nav-item.active {
-  color: var(--accent);
-  background: var(--primary-soft);
+  background: var(--accent-soft);
 }
 
 .nav-item:active {
@@ -1262,7 +1219,7 @@ textarea:focus-visible {
 }
 
 /* =========================================
-   20. INTERACTIONS (hover-capable devices)
+   20. HOVER (pointer devices only)
 ========================================= */
 
 @media (hover: hover) and (pointer: fine) {
